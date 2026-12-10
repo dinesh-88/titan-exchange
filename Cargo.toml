@@ -1,11 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/common/titan-types", "crates/core/titan-orderbook", "crates/core/titan-engine"]
+members = ["crates/common/titan-types", "crates/core/titan-orderbook", "crates/core/titan-engine", "crates/storage/titan-storage"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
