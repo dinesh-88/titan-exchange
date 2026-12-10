@@ -1,1 +1,5 @@
 /target/
+*.journal
+*.binlog
+.env
+.titan-native/

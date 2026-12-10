@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: titan
+      POSTGRES_USER: titan
+      POSTGRES_PASSWORD: titan_local_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - titan_pgdata:/var/lib/postgresql/data
+      - ./storage/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U titan -d titan"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  titan_pgdata:

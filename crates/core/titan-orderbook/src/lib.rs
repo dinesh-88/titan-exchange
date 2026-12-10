@@ -125,10 +125,8 @@ impl OrderBook {
     }
 
     pub fn validate_invariants(&self) -> Result<(), &'static str> {
-        if let (Some(bid), Some(ask)) = (self.best_price(Side::Buy), self.best_price(Side::Sell)) {
-            if bid >= ask {
-                return Err("crossed book");
-            }
+        if matches!((self.best_price(Side::Buy), self.best_price(Side::Sell)), (Some(bid), Some(ask)) if bid >= ask) {
+            return Err("crossed book");
         }
         let mut count = 0;
         for side in [Side::Buy, Side::Sell] {

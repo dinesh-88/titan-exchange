@@ -1,4 +1,4 @@
-name: Rust CI
+name: Rust and storage CI
 on:
   push:
   pull_request:
@@ -12,3 +12,30 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component clippy
       - run: cargo +stable test --workspace --all-targets
       - run: cargo +stable clippy --workspace --all-targets -- -D warnings
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --wait
+      - run: docker compose exec -T db psql -v ON_ERROR_STOP=1 -U titan -d titan < storage/tests/smoke.sql
+      - if: always()
+        run: docker compose down -v
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n scripts/setup-native.sh
+      - run: ./scripts/setup-native.sh
+      - name: Verify setup is repeatable
+        run: ./scripts/setup-native.sh
+      - name: Verify native restart
+        run: |
+          ./scripts/setup-native.sh stop
+          ./scripts/setup-native.sh start
+          ./scripts/setup-native.sh status
+          printf 'SELECT count(*) FROM titan_meta.schema_migrations;\n' | ./scripts/setup-native.sh psql
+      - if: always()
+        run: |
+          if test -f .titan-native/pgdata/PG_VERSION; then
+            ./scripts/setup-native.sh stop
+          fi
