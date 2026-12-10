@@ -2,3 +2,4 @@
 *.journal
 *.binlog
 .env
+.titan-native/

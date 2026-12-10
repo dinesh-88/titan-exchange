@@ -19,6 +19,12 @@ Start:
 
 Init scripts run only on a fresh volume; future migrations need an explicit versioned migration runner. Do not delete the volume to apply changes unless data is disposable.
 
+## Native development setup
+
+Run `./scripts/setup-native.sh` as a normal Ubuntu/Debian user. PostgreSQL binaries are selected from installed versions (14+); existing clusters require the same major version. Use `PG_BIN` to override selection. The private cluster is initialized in `.titan-native/pgdata` with a Unix socket at `.titan-native/socket`, port 55432, no TCP listener, and peer authentication as the local OS user. Data is retained across stop/start and setup runs. Use `TITAN_NATIVE_DIR` for a dedicated private directory on a local filesystem, particularly if socket paths are too long. Do not move an initialized cluster: its socket path is stored in its configuration.
+
+The native migration runner applies lexically sorted SQL files with outer BEGIN/COMMIT lines. Each migration and SHA-256 ledger entry in titan_meta.schema_migrations commit in one transaction under a transaction-scoped advisory lock. Applied migrations are immutable; edit by adding a new numbered migration. Native and Docker clusters are separate; Docker's fresh-volume init path still uses the original SQL files directly. The smoke tests roll back. Never point the native runner at a production database.
+
 ## Next
 1. Add command envelope idempotency and event metadata.
 2. Implement PostgreSQL projector with transactional checkpoint and retry/replay tests.

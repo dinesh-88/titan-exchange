@@ -19,4 +19,25 @@ docker compose exec -T db psql -U titan -d titan < storage/tests/smoke.sql
 cargo test -p titan-storage
 ```
 
+### Native setup (without Docker)
+
+On Ubuntu/Debian Linux, run as your normal user:
+
+```sh
+./scripts/setup-native.sh
+./scripts/setup-native.sh psql
+./scripts/setup-native.sh stop
+```
+
+The script installs missing OS dependencies using sudo and prepares stable Rust with rustup. It uses PostgreSQL 14+ from your distribution (17 if installed and selected), creates an isolated user-owned cluster under `.titan-native/`, starts it with peer authentication over a private Unix socket, applies tracked migrations, builds the workspace and runs Rust/SQL checks. It is safe to rerun without dropping data. Docker remains optional; the native cluster has no TCP listener. For a shorter or external state directory set `TITAN_NATIVE_DIR`; to choose installed PostgreSQL binaries set `PG_BIN`.
+
+```sh
+./scripts/setup-native.sh start
+./scripts/setup-native.sh status
+./scripts/setup-native.sh test
+cargo run -p titan-engine --example demo
+```
+
+This starts the database and builds/tests the current libraries. There is no exchange network server or PostgreSQL projector yet. The local database role is your OS username, not the Docker role. OS package installation may also create a distribution-managed PostgreSQL service; the script never uses or stops it.
+
 See [architecture](docs/architecture/HLD.md), [storage design](docs/architecture/storage.md) and [market rules](docs/market-rules.md).
