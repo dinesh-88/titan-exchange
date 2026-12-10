@@ -5,6 +5,7 @@ members = ["crates/common/titan-types", "crates/core/titan-orderbook", "crates/c
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 rust-version = "1.85"
 
 [workspace.lints.rust]

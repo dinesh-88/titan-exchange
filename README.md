@@ -11,3 +11,7 @@ cargo run -p titan-engine --example demo
 ```
 
 See [architecture](docs/architecture/HLD.md) and [market rules](docs/market-rules.md).
+
+## License
+
+Licensed under the [MIT License](LICENSE).
