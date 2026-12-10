@@ -1,5 +1,13 @@
 # Titan Exchange
 
-A research-grade electronic stock exchange written in Rust. Initial focus: deterministic price-time matching and limit order books. No real-money trading.
+Research-grade electronic stock exchange in Rust. No real-money trading.
 
-The target architecture separates access gateways (FIX, WebSocket, REST), a synchronous core (market rules, risk, matching, accounting), and output gateways (execution reports and market data).
+## First increment
+GTC limit orders, price-time matching, partial fills, cancellation and instrument isolation. No financial risk enforcement yet.
+
+```sh
+cargo test --workspace --all-targets
+cargo run -p titan-engine --example demo
+```
+
+See [architecture](docs/architecture/HLD.md) and [market rules](docs/market-rules.md).
