@@ -1,4 +1,4 @@
-name: Rust CI
+name: Rust and storage CI
 on:
   push:
   pull_request:
@@ -12,3 +12,11 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component clippy
       - run: cargo +stable test --workspace --all-targets
       - run: cargo +stable clippy --workspace --all-targets -- -D warnings
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --wait
+      - run: docker compose exec -T db psql -v ON_ERROR_STOP=1 -U titan -d titan < storage/tests/smoke.sql
+      - if: always()
+        run: docker compose down -v
