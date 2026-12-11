@@ -7,7 +7,7 @@ ACTION="${1:-setup}"
 PORT=55432
 STATE="${TITAN_NATIVE_DIR:-$ROOT/.titan-native}"
 PG_BIN_OVERRIDE="${PG_BIN:-}"
-export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
 
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 log() { printf '\n==> %s\n' "$*"; }
@@ -209,7 +209,15 @@ run_tests() {
     log "Running PostgreSQL smoke tests (transaction rolled back)"
     "${PSQL[@]}" -d titan -f "$ROOT/storage/tests/smoke.sql"
     log "Building and testing Rust workspace"
-    (cd "$ROOT" && cargo +stable build --workspace --all-targets && cargo +stable test --workspace --all-targets && cargo +stable clippy --workspace --all-targets -- -D warnings)
+    command -v rustup >/dev/null 2>&1 || die "rustup not found; run setup first"
+    # Invoke Cargo via rustup explicitly even if distro Cargo shadows its proxy.
+    (
+        cd "$ROOT"
+        rustup run stable cargo --version &&
+        rustup run stable cargo build --workspace --all-targets &&
+        rustup run stable cargo test --workspace --all-targets &&
+        rustup run stable cargo clippy --workspace --all-targets -- -D warnings
+    )
 }
 
 prepare_paths
