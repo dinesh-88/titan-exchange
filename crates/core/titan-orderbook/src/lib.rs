@@ -49,6 +49,9 @@ impl OrderBook {
         }
     }
 
+    /// Number of active orders; used for a conservative event capacity bound.
+    pub fn active_order_count(&self) -> usize { self.index.len() }
+
     pub fn best_price(&self, side: Side) -> Option<Price> {
         match side {
             Side::Buy => self.bids.last_key_value().map(|(price, _)| *price),

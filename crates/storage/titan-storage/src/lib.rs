@@ -2,6 +2,8 @@
 //! A successful process call means the input is synced and applied in memory.
 //! An I/O error is an ambiguous outcome: stop and recover, never blindly retry.
 mod codec;
+mod v2;
+pub use v2::{EnvelopeBatch, EnvelopeEngine};
 
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};

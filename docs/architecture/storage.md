@@ -30,3 +30,7 @@ The native migration runner applies lexically sorted SQL files with outer BEGIN/
 2. Implement PostgreSQL projector with transactional checkpoint and retry/replay tests.
 3. Integrate risk/accounting with deterministic command application.
 4. Implement snapshots, recovery tooling and durability benchmarks.
+
+## V2 envelope journal
+
+The separate `EnvelopeEngine` supports recorded request/account/time metadata, per-stream event sequences and restart-safe request deduplication. See [domain contracts](domain-contracts.md) for encoding, compatibility and limitations. The V1 `DurableEngine` remains available.

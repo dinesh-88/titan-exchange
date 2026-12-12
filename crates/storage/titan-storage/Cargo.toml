@@ -11,3 +11,4 @@ workspace = true
 [dependencies]
 titan-types = { path = "../../common/titan-types" }
 titan-engine = { path = "../../core/titan-engine" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }

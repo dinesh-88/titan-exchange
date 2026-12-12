@@ -14,6 +14,10 @@ cargo run -p titan-engine --example demo
 
 `titan-types` provides exact signed minor-unit money, validated currency specifications, and checked instrument tick/lot notional arithmetic. The existing matcher and journal retain their legacy semantics; risk enforcement and configurable settlement are not yet integrated. See [financial domain design](docs/architecture/financial-domain.md).
 
+## Account, calendar and envelope contracts
+
+The account/balance contracts and `titan-calendar` business-day engine model fully funded assets and configurable jurisdiction T+N settlement. `EnvelopeEngine` provides a separate V2 durable journal with recorded timestamps, event sequences and restart-safe request deduplication. V1 journals still use `DurableEngine`; no automatic migration or financial enforcement is provided. See [domain contracts](docs/architecture/domain-contracts.md).
+
 ## Storage foundation
 Rust 1.89+; Linux local filesystem. DurableEngine provides a synced command journal and deterministic recovery. PostgreSQL 17 is a development query store, not the matching authority. Its schema is ready for the future projector; no automatic database population yet.
 
