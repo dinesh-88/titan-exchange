@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/common/titan-types", "crates/core/titan-orderbook", "crates/core/titan-engine", "crates/storage/titan-storage"]
+members = ["crates/common/titan-types", "crates/common/titan-calendar", "crates/core/titan-orderbook", "crates/core/titan-engine", "crates/storage/titan-storage"]
 
 [workspace.package]
 version = "0.1.0"
