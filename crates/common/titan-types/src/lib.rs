@@ -1,4 +1,7 @@
-//! Shared domain contracts. Prices are integer cents.
+//! Shared domain contracts. Prices are positive instrument-relative ticks; quantities are whole shares.
+//! The legacy matching engine uses one-cent ticks and does not enforce instrument specifications.
+mod financial;
+pub use financial::{CurrencyCode, CurrencyRegistry, CurrencySpec, FinancialError, InstrumentSpec, Money};
 use std::num::NonZeroU64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

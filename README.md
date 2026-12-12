@@ -10,6 +10,10 @@ cargo test --workspace --all-targets
 cargo run -p titan-engine --example demo
 ```
 
+## Financial domain foundation
+
+`titan-types` provides exact signed minor-unit money, validated currency specifications, and checked instrument tick/lot notional arithmetic. The existing matcher and journal retain their legacy semantics; risk enforcement and configurable settlement are not yet integrated. See [financial domain design](docs/architecture/financial-domain.md).
+
 ## Storage foundation
 Rust 1.89+; Linux local filesystem. DurableEngine provides a synced command journal and deterministic recovery. PostgreSQL 17 is a development query store, not the matching authority. Its schema is ready for the future projector; no automatic database population yet.
 
