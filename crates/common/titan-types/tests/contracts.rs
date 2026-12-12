@@ -91,3 +91,13 @@ fn utc_timestamp_boundary_roundtrip() {
         assert_eq!(ExchangeTimestamp::from_utc(t.to_utc()), Some(t));
     }
 }
+
+#[test]
+fn money_wire_preserves_signed_i128_and_validates_currency() {
+    let m = money(i128::MIN);
+    let json = serde_json::to_string(&m).unwrap();
+    assert!(json.contains("\"-170141183460469231731687303715884105728\""));
+    assert_eq!(serde_json::from_str::<Money>(&json).unwrap(), m);
+    assert!(serde_json::from_str::<Money>(&json.replace("EUR", "eur")).is_err());
+    assert!(serde_json::from_str::<Money>(r#"{"minor_units":1,"currency":"EUR"}"#).is_err());
+}
